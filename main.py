@@ -2,11 +2,15 @@ import glob
 import os
 
 
+EVEN_LAST_DIGITS = frozenset((48, 50, 52, 54, 56))
+
+
 def solve(data):
     total = 0
+    to_int = int
     for token in data.split():
-        if token[-1] in (48, 50, 52, 54, 56):
-            value = int(token)
+        if token[-1] in EVEN_LAST_DIGITS:
+            value = to_int(token)
             total += value * value
     return total
 
